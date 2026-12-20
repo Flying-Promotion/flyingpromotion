@@ -99,7 +99,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md font-label text-label-sm flex flex-col gap-gutter-xs">
-            <span className="text-light-on-primary-container">❯ almost-human status</span>
+            <span className="text-light-on-primary-container">❯ Flying Promotion status</span>
             <span className="opacity-90">read_by → both founders · reply → 24h</span>
             <span className="opacity-80">price → fixed · upfront · mood → still human</span>
           </div>

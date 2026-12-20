@@ -39,7 +39,7 @@ export default function Deliverables() {
         <div
           className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col divide-y divide-light-outline-variant"
           role="tablist"
-          aria-label="Almost Human services"
+          aria-label="Flying Promotion services"
           aria-orientation="vertical"
         >
           {deliverables.map((item) => {

@@ -47,7 +47,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  return jsonResponse({ ok: true, status: "Almost Human brief endpoint is live." });
+  return jsonResponse({ ok: true, status: "Flying Promotion brief endpoint is live." });
 }
 
 function jsonResponse(payload) {

@@ -6,12 +6,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
         <a
           href="#top"
-          aria-label="Almost Human — back to top"
+          aria-label="Flying Promotion — back to top"
           className="cursor-pointer flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
         >
           <span className="w-3 h-3 bg-light-primary inline-block shrink-0" aria-hidden="true"></span>
           <span className="font-headline text-headline-sm text-light-on-surface tracking-tight whitespace-nowrap">
-            Almost Human
+            Flying Promotion
           </span>
         </a>
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-xl">

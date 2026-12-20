@@ -127,7 +127,7 @@ export default function Solutions() {
             </div>
           </div>
           <div className="lg:col-span-6 bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg font-label text-label-sm flex flex-col justify-center gap-gutter-xs">
-            <span className="text-light-on-primary-container">❯ almost-human run --project your-idea</span>
+            <span className="text-light-on-primary-container">❯ Flying Promotion run --project your-idea</span>
             <span className="opacity-90">{stage.cli[0]}</span>
             <span className="text-light-secondary">{stage.cli[1]}</span>
             <span className="opacity-80">{stage.cli[2]}</span>

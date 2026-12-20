@@ -1,4 +1,4 @@
-# Almost Human — Next.js website
+# Flying Promotion — Next.js website
 
 Next.js 15 (App Router + TypeScript + Tailwind CSS 3) conversion of the original single-file design,
 with concise SEO-optimized content and a working "Send brief" form that appends submissions to Google Sheets.

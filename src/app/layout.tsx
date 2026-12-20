@@ -61,7 +61,7 @@ export const metadata: Metadata = {
         url: "/images/image_1.png",
         width: 1376,
         height: 768,
-        alt: "Almost Human — product design, software and AI studio",
+        alt: "Flying Promotion — product design, software and AI studio",
       },
     ],
   },

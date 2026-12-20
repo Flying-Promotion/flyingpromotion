@@ -184,7 +184,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg animate-hero-rise">
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface-variant">Almost Human</span>
+              <span className="font-label text-label-md text-light-on-surface-variant">Flying Promotion</span>
               <span className="font-label text-label-md text-light-on-surface-variant" aria-hidden="true">
                 /
               </span>
@@ -261,7 +261,7 @@ export default function Hero() {
               <div className="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border-b border-light-outline">
                 <div className="flex items-center gap-gutter-xs">
                   <span className="w-2.5 h-2.5 bg-light-secondary inline-block" aria-hidden="true"></span>
-                  <span className="font-label text-label-sm uppercase">almost-human · cli</span>
+                  <span className="font-label text-label-sm uppercase">cli</span>
                 </div>
                 <div className="flex items-center gap-gutter-xs" role="tablist" aria-label="Terminal view">
                   {cliTabKeys.map((key) => {

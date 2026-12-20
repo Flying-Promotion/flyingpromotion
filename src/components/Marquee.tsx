@@ -5,7 +5,7 @@ export default function Marquee() {
   return (
     <div
       className="marquee-wrap overflow-hidden border-b border-light-outline-variant bg-light-inverse-surface text-light-inverse-on-surface py-gutter-md"
-      aria-label="Almost Human capabilities"
+      aria-label="Flying Promotion capabilities"
     >
       <div className="animate-marquee items-center gap-gutter-xl">
         {items.map((item, i) => (

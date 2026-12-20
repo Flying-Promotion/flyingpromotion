@@ -1,8 +1,8 @@
 export const site = {
-  name: "Almost Human",
+  name: "Flying Promotion",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://almosthuman.tech",
   email: "office@almosthuman.tech",
-  title: "Almost Human — Product Design, Software & AI Studio",
+  title: "Flying Promotion — Product Design, Software & AI Studio",
   description:
     "Senior product studio for founders and growing teams. Strategy, design, and AI-native engineering in one team—fixed pricing, full code ownership, reply in 24h.",
   tagline: "Ship fast. Stay human.",
@@ -43,7 +43,7 @@ export type CliLine = { cls: string; text: string };
 
 export const cliViews: Record<"laws" | "ship" | "status", CliLine[]> = {
   laws: [
-    { cls: "text-light-on-primary-container", text: "❯ almost-human new --client northwind" },
+    { cls: "text-light-on-primary-container", text: "❯ Flying Promotion new --client northwind" },
     { cls: "opacity-85", text: "✓ repo created · owner: northwind" },
     { cls: "opacity-85", text: "✓ design system linked" },
     { cls: "text-light-on-primary-container pt-gutter-xs", text: "❯ cat laws.ts" },
@@ -54,7 +54,7 @@ export const cliViews: Record<"laws" | "ship" | "status", CliLine[]> = {
     { cls: "text-light-secondary", text: "PASS laws.test.ts · 3 passed" },
   ],
   ship: [
-    { cls: "text-light-on-primary-container", text: "❯ almost-human ship --stage build" },
+    { cls: "text-light-on-primary-container", text: "❯ Flying Promotion ship --stage build" },
     { cls: "opacity-85", text: "▸ compiling ......... done" },
     { cls: "opacity-85", text: "▸ running evals ..... 98% passed" },
     { cls: "opacity-85", text: "▸ security scan ..... 0 issues" },
@@ -63,7 +63,7 @@ export const cliViews: Record<"laws" | "ship" | "status", CliLine[]> = {
     { cls: "opacity-80", text: "✓ working demo ready for Friday review" },
   ],
   status: [
-    { cls: "text-light-on-primary-container", text: "❯ almost-human status" },
+    { cls: "text-light-on-primary-container", text: "❯ Flying Promotion status" },
     { cls: "opacity-90", text: "stage → 05 build · sprint 3 of 6" },
     { cls: "opacity-90", text: "next demo → friday" },
     { cls: "opacity-90", text: "owner → you (client repository)" },
