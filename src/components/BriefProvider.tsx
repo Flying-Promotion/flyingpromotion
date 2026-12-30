@@ -1,27 +1,28 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import type { Scope } from "@/lib/content";
 
 type BriefContextValue = {
-  selected: string[];
-  toggleScope: (scope: string) => void;
-  setScopeActive: (scope: string) => void;
+  selected: Scope[];
+  toggleScope: (scope: Scope) => void;
+  addScope: (scope: Scope) => void;
 };
 
 const BriefContext = createContext<BriefContextValue | null>(null);
 
 export function BriefProvider({ children }: { children: ReactNode }) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<Scope[]>([]);
 
-  const toggleScope = (scope: string) => {
+  const toggleScope = (scope: Scope) => {
     setSelected((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
   };
 
-  const setScopeActive = (scope: string) => {
+  const addScope = (scope: Scope) => {
     setSelected((prev) => (prev.includes(scope) ? prev : [...prev, scope]));
   };
 
-  return <BriefContext.Provider value={{ selected, toggleScope, setScopeActive }}>{children}</BriefContext.Provider>;
+  return <BriefContext.Provider value={{ selected, toggleScope, addScope }}>{children}</BriefContext.Provider>;
 }
 
 export function useBrief() {

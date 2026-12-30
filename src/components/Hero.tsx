@@ -1,310 +1,88 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { cliViews, proofPoints, typewriterPhrases } from "@/lib/content";
+import Image from "next/image";
+import { useBrief } from "@/components/BriefProvider";
+import { CheckIcon, PlusIcon } from "@/components/icons";
+import { heroBills, type HeroBill } from "@/lib/content";
 
-type CliTab = "laws" | "ship" | "status";
+function Bill({ bill, className, lettering, delay }: { bill: HeroBill; className: string; lettering: string; delay: number }) {
+  const { selected, toggleScope } = useBrief();
+  const added = selected.includes(bill.scope);
 
-const cliTabKeys: CliTab[] = ["laws", "ship", "status"];
+  return (
+    <button
+      type="button"
+      aria-pressed={added}
+      aria-label={`${bill.label}: add to brief`}
+      onClick={() => toggleScope(bill.scope)}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`paste bill group flex min-h-[230px] flex-col justify-between overflow-hidden p-4 text-left transition-transform duration-500 ease-paste hover:rotate-0 focus-visible:z-20 focus-visible:rotate-0 ${
+        bill.image ? "bg-ink text-green" : "bg-amber text-ink"
+      } ${className}`}
+    >
+      {bill.image && (
+        <>
+          <Image
+            src={bill.image}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 28vw, 50vw"
+            style={{ objectPosition: bill.position }}
+            className="-z-10 object-cover"
+          />
+          <span className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-ink/85 to-transparent" />
+        </>
+      )}
+      <span
+        key={String(added)}
+        className={`relative z-[3] inline-flex items-center gap-2 self-start px-3 py-2 text-base font-semibold ${
+          added ? "stick -rotate-3 bg-green text-ink" : bill.image ? "bg-paper text-ink group-hover:bg-amber" : "bg-ink text-paper group-hover:bg-paper group-hover:text-ink"
+        }`}
+      >
+        {added ? <CheckIcon /> : <PlusIcon />}
+        {added ? "On your brief" : "Add to brief"}
+      </span>
+      <span className={`display ${lettering}`}>
+        {bill.label}
+      </span>
+    </button>
+  );
+}
 
 export default function Hero() {
-  const [cliTab, setCliTab] = useState<CliTab>("laws");
-  const [typed, setTyped] = useState(typewriterPhrases[0]);
-  const sectionRef = useRef<HTMLElement>(null);
-  const xrayRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const coordsRef = useRef<HTMLSpanElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let phraseIdx = 0;
-    let charIdx = typewriterPhrases[0].length;
-    let deleting = true;
-    let timer: ReturnType<typeof setTimeout>;
-
-    const tick = () => {
-      const current = typewriterPhrases[phraseIdx];
-      if (deleting) {
-        charIdx -= 1;
-        setTyped(current.slice(0, Math.max(0, charIdx)));
-        if (charIdx <= 0) {
-          deleting = false;
-          phraseIdx = (phraseIdx + 1) % typewriterPhrases.length;
-          timer = setTimeout(tick, 260);
-          return;
-        }
-        timer = setTimeout(tick, 36);
-      } else {
-        charIdx += 1;
-        setTyped(current.slice(0, charIdx));
-        if (charIdx >= current.length) {
-          deleting = true;
-          timer = setTimeout(tick, 1900);
-          return;
-        }
-        timer = setTimeout(tick, 58);
-      }
-    };
-
-    timer = setTimeout(tick, 1800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const xray = xrayRef.current;
-    const glow = glowRef.current;
-    const coords = coordsRef.current;
-    const layers = Array.from(section.querySelectorAll<SVGGElement>("[data-parallax]"));
-
-    const onMove = (e: PointerEvent) => {
-      const rect = section.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-
-      if (xray) xray.style.clipPath = `circle(195px at ${px.toFixed(0)}px ${py.toFixed(0)}px)`;
-      if (coords) {
-        coords.textContent = `[X:${px.toFixed(0).padStart(3, "0")} · Y:${py.toFixed(0).padStart(3, "0")}]`;
-      }
-      if (glow) {
-        glow.style.opacity = "1";
-        glow.style.background = `radial-gradient(460px circle at ${px.toFixed(0)}px ${py.toFixed(0)}px, rgba(142, 224, 90, 0.16), rgba(240, 188, 85, 0.06) 45%, transparent 72%)`;
-      }
-
-      const nx = (px / rect.width - 0.5) * 2;
-      const ny = (py / rect.height - 0.5) * 2;
-      layers.forEach((layer) => {
-        const depth = parseFloat(layer.getAttribute("data-parallax") || "12");
-        layer.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
-      });
-    };
-
-    const onLeave = () => {
-      if (glow) glow.style.opacity = "0";
-      if (xray) xray.style.clipPath = "circle(168px at 72% 46%)";
-      if (coords) coords.textContent = "[HUMAN · IN THE LOOP]";
-      layers.forEach((layer) => {
-        layer.style.transform = "translate3d(0, 0, 0)";
-      });
-    };
-
-    section.addEventListener("pointermove", onMove);
-    section.addEventListener("pointerleave", onLeave);
-    return () => {
-      section.removeEventListener("pointermove", onMove);
-      section.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const frame = frameRef.current;
-    if (!frame) return;
-
-    const onMove = (e: PointerEvent) => {
-      const rect = frame.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
-      frame.style.transform = `perspective(900px) rotateX(${y.toFixed(2)}deg) rotateY(${x.toFixed(2)}deg)`;
-    };
-    const onLeave = () => {
-      frame.style.transform = "";
-    };
-
-    frame.addEventListener("pointermove", onMove);
-    frame.addEventListener("pointerleave", onLeave);
-    return () => {
-      frame.removeEventListener("pointermove", onMove);
-      frame.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
+  const [reels, websites] = heroBills.left;
+  const [ads, film] = heroBills.right;
 
   return (
     <section
-      ref={sectionRef}
-      id="hero-section"
-      className="relative overflow-hidden border-b border-light-outline-variant bg-champagne-gradient"
+      aria-labelledby="hero-heading"
+      className="grid grid-cols-2 overflow-clip px-2 pb-6 pt-3 lg:h-[calc(100svh-4rem)] lg:max-h-[1100px] lg:min-h-[600px] lg:grid-cols-[1fr_2.45fr_1fr] lg:grid-rows-[1.1fr_1fr] lg:px-0 lg:pb-0"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <img src="/images/image_1.png" alt="" className="w-full h-full object-cover opacity-20" />
-      </div>
-      <div
-        ref={xrayRef}
-        id="hero-xray-layer"
-        className="pointer-events-none absolute inset-0 transition-[clip-path] duration-75 ease-out"
-        aria-hidden="true"
-        style={{ clipPath: "circle(168px at 72% 46%)" }}
-      >
-        <img src="/images/image_1.png" alt="" className="w-full h-full object-cover opacity-55" />
-      </div>
-      <div
-        ref={glowRef}
-        id="hero-cursor-glow"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(460px circle at 50% 50%, rgba(142, 224, 90, 0.16), rgba(240, 188, 85, 0.06) 45%, transparent 72%)",
-        }}
-      ></div>
-      <div className="pointer-events-none absolute inset-0 max-w-7xl mx-auto" aria-hidden="true">
-        <svg
-          className="absolute -right-28 -top-24 w-[600px] h-[600px] text-light-primary opacity-25"
-          viewBox="0 0 480 480"
-          fill="none"
-        >
-          <g data-parallax="18" className="transition-transform duration-150 ease-out">
-            <g className="animate-orbit-slow" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-              <circle cx="240" cy="240" r="206" stroke="currentColor" strokeWidth="1" strokeDasharray="6 8"></circle>
-              <line x1="240" y1="16" x2="240" y2="464" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6"></line>
-              <line x1="16" y1="240" x2="464" y2="240" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6"></line>
-              <rect x="234" y="28" width="12" height="12" fill="currentColor"></rect>
-            </g>
-          </g>
-          <g data-parallax="-28" className="transition-transform duration-150 ease-out">
-            <g className="animate-orbit-reverse" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-              <circle cx="240" cy="240" r="144" stroke="#F0BC55" strokeWidth="1" strokeOpacity="0.75"></circle>
-              <circle cx="384" cy="240" r="5" fill="#8EE05A"></circle>
-            </g>
-          </g>
-          <g data-parallax="12" className="transition-transform duration-150 ease-out">
-            <g className="animate-drift-float" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-              <rect x="96" y="96" width="288" height="288" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45"></rect>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-12 md:py-section">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-lg animate-hero-rise">
-            <div className="flex flex-wrap items-center gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface-variant">Flying Promotion</span>
-              <span className="font-label text-label-md text-light-on-surface-variant" aria-hidden="true">
-                /
-              </span>
-              <span className="font-label text-label-md text-light-secondary">Business, Design &amp; Tech</span>
-              <span
-                ref={coordsRef}
-                id="hero-coords"
-                className="font-label text-label-sm text-light-primary bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-0.5 ml-gutter-xs"
-              >
-                [HUMAN · IN THE LOOP]
-              </span>
-            </div>
-
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Ship fast. <span className="text-light-primary">Stay human.</span>
-            </h1>
-
-            <div className="inline-flex items-center gap-gutter-sm self-start bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs">
-              <span className="w-2 h-2 bg-light-secondary inline-block" aria-hidden="true"></span>
-              <span className="font-label text-label-sm text-light-on-surface-variant uppercase">Focus:</span>
-              <span id="kinetic-type" className="font-label text-label-md text-light-primary">
-                {typed}
-              </span>
-              <span className="w-0.5 h-4 bg-light-secondary inline-block animate-blink-cursor" aria-hidden="true"></span>
-            </div>
-
-            <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              Senior product studio for founders and growing teams. Strategy, design, and AI-native engineering in one
-              team—fixed pricing, full code ownership.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a
-                href="#start-project"
-                data-magnetic
-                data-cursor-text="CALL"
-                className="group cursor-pointer inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-none font-body text-label-lg gold-glow-subtle transition-transform duration-150 ease-out hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-              >
-                <span
-                  className="material-symbols-outlined text-body-lg transition-transform duration-state-change ease-state-change group-hover:translate-x-1"
-                  aria-hidden="true"
-                >
-                  arrow_forward
-                </span>
-                <span>Book a free 30-min call</span>
-              </a>
-              <a
-                href="#deliverables"
-                data-magnetic
-                data-cursor-text="EXPLORE"
-                className="cursor-pointer inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded-none font-body text-label-lg transition-transform duration-150 ease-out hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-              >
-                Explore services
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg mt-gutter-md border-t border-light-outline-variant">
-              {proofPoints.map((item) => (
-                <div key={item.value} className="flex flex-col gap-gutter-xs">
-                  <span className="font-headline text-headline-md text-light-on-surface tabular-nums">{item.value}</span>
-                  <span className="font-body text-body-md text-light-on-surface-variant">{item.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col gap-gutter-sm animate-hero-rise">
-            <div
-              ref={frameRef}
-              id="hero-studio-frame"
-              data-cursor-text="CLI"
-              className="border border-light-outline-variant bg-light-inverse-surface text-light-inverse-on-surface overflow-hidden transition-transform duration-surface-enter ease-surface-enter"
-            >
-              <div className="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border-b border-light-outline">
-                <div className="flex items-center gap-gutter-xs">
-                  <span className="w-2.5 h-2.5 bg-light-secondary inline-block" aria-hidden="true"></span>
-                  <span className="font-label text-label-sm uppercase">cli</span>
-                </div>
-                <div className="flex items-center gap-gutter-xs" role="tablist" aria-label="Terminal view">
-                  {cliTabKeys.map((key) => {
-                    const active = cliTab === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setCliTab(key)}
-                        className={
-                          active
-                            ? "cursor-pointer px-gutter-sm py-0.5 bg-light-primary text-light-on-primary font-label text-label-sm uppercase"
-                            : "cursor-pointer px-gutter-sm py-0.5 border border-light-outline text-light-inverse-on-surface font-label text-label-sm uppercase hover:border-light-inverse-on-surface"
-                        }
-                      >
-                        {key === "laws" ? "laws.ts" : key}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div
-                id="cli-output"
-                className="p-gutter-lg font-label text-label-sm leading-relaxed flex flex-col gap-gutter-xs min-h-[296px]"
-              >
-                {cliViews[cliTab].map((line, i) => (
-                  <span key={`${cliTab}-${i}`} className={line.cls}>
-                    {line.text}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-              <span className="font-label text-label-sm text-light-on-surface-variant">
-                Built by founders from: Apple · IKEA · T-Mobile · Allegro Pay
-              </span>
-              <span className="font-label text-label-sm text-light-on-surface-variant">Code owned by you</span>
-            </div>
-          </div>
+      <div className="paste bill bill-sheets bill-lap z-10 col-span-2 flex flex-col justify-between gap-7 bg-green px-5 py-7 text-ink sm:px-9 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mx-7 lg:my-3 lg:-rotate-[0.9deg] lg:px-11 lg:pb-8 lg:pt-6 lg:shadow-[0_2px_4px_rgb(0_0_0/0.5),0_10px_44px_4px_rgb(0_0_0/0.75)]">
+        <div className="hero-type">
+          <h1 id="hero-heading" className="display">
+            The campaign, and the site it lands on.
+          </h1>
+        </div>
+        <div className="relative z-[3] flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <a href="#start-project" className="btn shrink-0 self-start bg-ink text-lg text-green hover:bg-paper hover:text-ink">
+            Start a brief
+          </a>
+          <p className="max-w-[44ch] text-lg font-medium leading-snug text-on-green">
+            One team for the film, the reels, the ads and the website, and for the software behind them.
+          </p>
         </div>
       </div>
+
+      <Bill bill={reels} delay={120} lettering="text-[clamp(2.6rem,13vw,6rem)] -ml-[0.32em] lg:text-[clamp(3.25rem,6.3vw,8rem)]"
+        className="[--crease-at:80%_60%] -rotate-1 lg:col-start-1 lg:row-start-1 lg:-ml-4 lg:pl-8" />
+      <Bill bill={ads} delay={200} lettering="text-[clamp(2.6rem,13vw,6rem)] lg:text-[clamp(3.25rem,6.6vw,8.5rem)]"
+        className="[--crease-turn:scaleX(-1)] rotate-1 lg:col-start-3 lg:row-start-1 lg:-mr-4 lg:pl-12" />
+      <Bill bill={websites} delay={280} lettering="text-[clamp(2.4rem,11vw,5.5rem)] [font-stretch:62%] lg:text-[clamp(3rem,5vw,6.25rem)]"
+        className="[--crease-turn:rotate(180deg)] z-[1] -mt-2 rotate-1 lg:col-start-1 lg:row-start-2 lg:-mb-4 lg:-ml-4 lg:pb-10 lg:pl-9" />
+      <Bill bill={film} delay={360} lettering="-mb-[0.24em] text-[clamp(3rem,15vw,7rem)] lg:-mb-[0.42em] lg:text-[clamp(3.5rem,7.6vw,9.5rem)]"
+        className="[--crease-at:10%_90%] z-[1] -mt-2 -rotate-1 lg:col-start-3 lg:row-start-2 lg:-mb-4 lg:-mr-4 lg:pb-8 lg:pl-12" />
     </section>
   );
 }

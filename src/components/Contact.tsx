@@ -57,59 +57,27 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="start-project"
-      aria-labelledby="contact-heading"
-      className="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-12 md:py-section"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-        <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-          <span className="font-label text-label-md text-light-secondary">[ Contact ]</span>
-          <h2
-            id="contact-heading"
-            className="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance"
-          >
-            Tell us what you want to make.
+    <section id="start-project" aria-labelledby="contact-heading" className="overflow-clip pb-10 pt-2 text-ink lg:pb-14 lg:pt-4">
+      <div className="bill bill-sheets -mx-3 -rotate-[0.35deg] bg-green px-7 pb-24 pt-20 [--crease-size:cover] md:px-10 lg:pb-32 lg:pt-28">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-14">
+        <div className="flex flex-col gap-8">
+          <h2 id="contact-heading" className="display text-[clamp(2.9rem,6.3vw,6.5rem)] !leading-[1.08]">
+            Tell us what you are launching.
           </h2>
-          <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-            Prefer email? Write to{" "}
-            <a href={`mailto:${site.email}`} className="text-light-primary hover:underline">
+          <p className="relative z-[3] max-w-[44ch] text-xl leading-snug text-on-green">
+            We reply within 24 hours, with questions or a first view. If it fits, we book a 30-minute call and send you a plan. You can also write to{" "}
+            <a href={`mailto:${site.email}`} className="font-semibold text-ink underline">
               {site.email}
-            </a>{" "}
-            — we reply within 24 hours.
+            </a>
+            .
           </p>
-          <div className="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
-            <div className="flex items-start gap-gutter-md">
-              <span className="font-label text-label-md text-light-primary tabular-nums">01</span>
-              <span className="font-body text-body-md text-light-on-surface">
-                Both founders read your brief—no account managers.
-              </span>
-            </div>
-            <div className="flex items-start gap-gutter-md">
-              <span className="font-label text-label-md text-light-primary tabular-nums">02</span>
-              <span className="font-body text-body-md text-light-on-surface">
-                You hear back within 24 hours with questions or a first view.
-              </span>
-            </div>
-            <div className="flex items-start gap-gutter-md">
-              <span className="font-label text-label-md text-light-primary tabular-nums">03</span>
-              <span className="font-body text-body-md text-light-on-surface">
-                If it fits, we book a 30-min call and send a plan within 48h.
-              </span>
-            </div>
-          </div>
-          <div className="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md font-label text-label-sm flex flex-col gap-gutter-xs">
-            <span className="text-light-on-primary-container">❯ Flying Promotion status</span>
-            <span className="opacity-90">read_by → both founders · reply → 24h</span>
-            <span className="opacity-80">price → fixed · upfront · mood → still human</span>
-          </div>
         </div>
 
-        <div className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl">
-          <form id="brief-form" onSubmit={handleSubmit} className="flex flex-col gap-gutter-lg" noValidate={false}>
-            <div className="flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface uppercase">What do you need?</span>
-              <div className="flex flex-wrap gap-gutter-sm" id="scope-chips">
+        <form onSubmit={handleSubmit} className="bill bill-quiet z-[3] self-start bg-white p-6 sm:p-10">
+          <div className="relative z-[3] flex flex-col gap-8">
+            <fieldset>
+              <legend className="mb-3 text-lg font-semibold">What do you need?</legend>
+              <div className="flex flex-wrap gap-2">
                 {scopeOptions.map((scope) => {
                   const active = selected.includes(scope);
                   return (
@@ -118,10 +86,8 @@ export default function Contact() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleScope(scope)}
-                      className={`cursor-pointer border px-gutter-md py-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change ${
-                        active
-                          ? "border-light-primary bg-light-primary text-light-on-primary"
-                          : "border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"
+                      className={`min-h-11 border-2 border-ink px-3.5 py-2 font-semibold transition-colors ${
+                        active ? "bg-ink text-green" : "bg-white text-ink hover:bg-green"
                       }`}
                     >
                       {scope}
@@ -129,106 +95,78 @@ export default function Contact() {
                   );
                 })}
               </div>
-            </div>
+            </fieldset>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-light-on-surface uppercase">Your name</span>
+            {selected.length > 0 && (
+              <ul aria-label="On your brief" className="-ml-9 flex flex-wrap items-start sm:-ml-16">
+                {selected.map((scope, i) => (
+                  <li
+                    key={scope}
+                    className={`bill stick -mr-1 -mt-1 px-4 py-3 ${["bg-ink text-green", "bg-amber text-ink", "bg-green text-ink"][i % 3]} ${
+                      ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"][i % 4]
+                    }`}
+                  >
+                    <span className="display text-[clamp(1.5rem,2.6vw,2.4rem)] [font-stretch:80%]">{scope}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="grid gap-8 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-lg font-semibold">Your name</span>
+                <input type="text" name="name" required minLength={2} maxLength={120} autoComplete="name" className="field" />
+              </label>
+              <label className="block">
+                <span className="text-lg font-semibold">Work email</span>
                 <input
-                  type="text"
-                  name="name"
+                  type="email"
+                  name="email"
                   required
-                  autoComplete="name"
-                  maxLength={120}
-                  placeholder="Alex Morgan"
-                  className="w-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm rounded-none font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"
+                  maxLength={200}
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="you@company.com"
+                  className="field"
                 />
               </label>
-              <label className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-light-on-surface uppercase">Work email</span>
-                <div className="relative flex items-center">
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-body-lg pointer-events-none"
-                  >
-                    mail
-                  </span>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    inputMode="email"
-                    maxLength={200}
-                    placeholder="alex@company.com"
-                    className="w-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm rounded-none font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"
-                  />
-                </div>
-              </label>
             </div>
 
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-surface uppercase">How can we help?</span>
-              <textarea
-                name="message"
-                rows={3}
-                maxLength={4000}
-                placeholder="Tell us about your stage, goals, or timeline — rough is perfect..."
-                className="w-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm rounded-none font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"
-              ></textarea>
+            <label className="block">
+              <span className="text-lg font-semibold">What are you launching, and when?</span>
+              <textarea name="message" rows={4} maxLength={4000} placeholder="Rough notes are fine" className="field resize-y"></textarea>
             </label>
 
-            <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
               <label>
                 Company website
                 <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <span className="font-label text-label-sm text-light-on-surface-variant">We reply within 24 hours</span>
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="cursor-pointer inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-none font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-60 disabled:cursor-wait"
-              >
-                {status === "submitting" ? "Sending..." : "Send brief"}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="btn self-start bg-ink text-lg text-green hover:bg-green hover:text-ink disabled:cursor-wait disabled:bg-ink-soft disabled:text-on-ink"
+            >
+              {status === "submitting" ? "Sending your brief" : "Send brief"}
+            </button>
 
             {status === "error" && (
-              <div
-                role="alert"
-                className="bg-light-surface-container-low border border-light-error p-gutter-md flex items-start gap-gutter-sm"
-              >
-                <span className="material-symbols-outlined text-light-error text-body-lg" aria-hidden="true">
-                  error
-                </span>
-                <span className="font-body text-body-md text-light-on-surface">{errorMsg}</span>
-              </div>
+              <p role="alert" className="border-2 border-error p-4 font-semibold text-error">
+                {errorMsg}
+              </p>
             )}
 
             {status === "success" && (
-              <div
-                id="brief-confirmation"
-                role="status"
-                className="bg-light-surface-container-low border border-light-primary p-gutter-md flex items-start gap-gutter-sm"
-              >
-                <span className="material-symbols-outlined text-light-primary text-body-lg" aria-hidden="true">
-                  check_circle
-                </span>
-                <div className="flex flex-col gap-gutter-xs">
-                  <span className="font-headline text-headline-sm text-light-on-surface">
-                    Thank you. Brief received.
-                  </span>
-                  <span className="font-body text-body-md text-light-on-surface-variant">
-                    Selected scope: {submittedScope}. Both founders will review your brief and reply within 24 hours.
-                  </span>
-                </div>
+              <div role="status" className="bg-green p-5">
+                <p className="display text-3xl">Brief received.</p>
+                <p className="mt-2 text-on-green">You asked about: {submittedScope}. We will reply within 24 hours.</p>
               </div>
             )}
-          </form>
-        </div>
+          </div>
+        </form>
+      </div>
       </div>
     </section>
   );

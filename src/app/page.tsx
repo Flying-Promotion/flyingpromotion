@@ -1,7 +1,5 @@
-import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import { BriefProvider } from "@/components/BriefProvider";
 import Deliverables from "@/components/Deliverables";
 import Solutions from "@/components/Solutions";
@@ -9,7 +7,7 @@ import Work from "@/components/Work";
 import Pricing from "@/components/Pricing";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { deliverables, site } from "@/lib/content";
+import { campaigns, services, site } from "@/lib/content";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -22,56 +20,30 @@ const jsonLd = {
       email: site.email,
       description: site.description,
       slogan: site.tagline,
-      image: `${site.url}/images/image_1.png`,
+      image: `${site.url}/images/og.png`,
       logo: `${site.url}/icon.svg`,
-      priceRange: "€€€",
       areaServed: { "@type": "Place", name: "Worldwide" },
       knowsAbout: [
-        "Product design",
+        "Brand films",
+        "Social media reels",
+        "Ad creative",
+        "Website design",
+        "Brand strategy",
         "Software development",
         "AI agents",
-        "Fractional CPO",
-        "Fractional CTO",
         "Business consulting",
-        "Brand strategy",
-        "Digital marketing video reels",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services",
-        itemListElement: deliverables.map((item) => ({
+        itemListElement: [
+          ...campaigns.map((item) => ({ name: item.name, description: item.line })),
+          ...services.map((item) => ({ name: item.title, description: item.summary })),
+        ].map((service) => ({
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: item.title,
-            description: item.summary,
-          },
+          itemOffered: { "@type": "Service", ...service },
         })),
       },
-      makesOffer: [
-        {
-          "@type": "Offer",
-          name: "Lead Team — Monthly Partnership",
-          description: "A senior product or tech lead, or a full design, engineering and AI pod.",
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            price: "6000",
-            priceCurrency: "EUR",
-            unitText: "MONTH",
-          },
-        },
-        {
-          "@type": "Offer",
-          name: "Sprint Build — Fixed-Price Project",
-          description: "Validation sprint or full MVP build shipped into your repository.",
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            price: "8000",
-            priceCurrency: "EUR",
-            unitText: "WEEK",
-          },
-        },
-      ],
     },
     {
       "@type": "WebSite",
@@ -92,22 +64,18 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <CustomCursor />
-      <div className="min-h-screen flex flex-col">
+      <BriefProvider>
         <Header />
-        <main id="top" className="flex-1">
+        <main id="top">
           <Hero />
-          <Marquee />
-          <BriefProvider>
-            <Deliverables />
-            <Solutions />
-            <Work />
-            <Pricing />
-            <Contact />
-          </BriefProvider>
+          <Work />
+          <Deliverables />
+          <Solutions />
+          <Pricing />
+          <Contact />
         </main>
         <Footer />
-      </div>
+      </BriefProvider>
     </>
   );
 }

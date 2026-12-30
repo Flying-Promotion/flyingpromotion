@@ -1,7 +1,7 @@
 # Flying Promotion — Next.js website
 
-Next.js 15 (App Router + TypeScript + Tailwind CSS 3) conversion of the original single-file design,
-with concise SEO-optimized content and a working "Send brief" form that appends submissions to Google Sheets.
+Next.js 15 (App Router + TypeScript + Tailwind CSS 3) site with a poster-wall design,
+SEO metadata and a working "Send brief" form that appends submissions to Google Sheets.
 
 ## Quick start
 
@@ -58,10 +58,10 @@ If no env is configured, the form shows a clear error and the server logs what i
 ## SEO included
 
 - Metadata (title template, description, keywords, canonical, Open Graph, Twitter card, robots) in `src/app/layout.tsx`
-- JSON-LD structured data (`ProfessionalService`, services catalog, pricing offers, `WebSite`) in `src/app/page.tsx`
+- JSON-LD structured data (`ProfessionalService`, services catalog, `WebSite`) in `src/app/page.tsx`
 - `robots.ts` and `sitemap.ts` (uses `NEXT_PUBLIC_SITE_URL`)
 - Semantic sections with one `h1`, labelled sections, alt text and explicit image dimensions
-- All copy lives in `src/lib/content.ts` for easy editing
+- Most copy lives in `src/lib/content.ts`; section headings are in the components
 
 ## Scripts
 

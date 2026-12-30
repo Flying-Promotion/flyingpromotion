@@ -2,295 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-padding-top: 96px;
-}
-
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  letter-spacing: normal;
-  text-transform: none;
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-  user-select: none;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    scrollbar-color: #8ee05a #060806;
+    background: #060806;
   }
-  100% {
-    transform: translateX(-50%);
+
+  body {
+    font-family: var(--font-schibsted), sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    accent-color: #060806;
+    overflow-x: clip;
+    /* The hoarding: one run of painted boards behind the whole page. */
+    background: #060806 url("/images/hoarding.webp") 50% 0 / 1920px auto;
+  }
+
+  ::selection {
+    background: #f0bc55;
+    color: #060806;
+  }
+
+  input,
+  textarea {
+    caret-color: #060806;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
-@keyframes panel-enter {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
+@layer components {
+  .display {
+    font-family: var(--font-anybody), sans-serif;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-  100% {
+
+  /* A pasted bill: the crease map multiplies over whatever is printed on it. */
+  .bill {
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 26px -8px rgb(0 0 0 / 0.65);
+  }
+
+  .bill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: url("/images/paper.webp") var(--crease-at, 30% 20%) / var(--crease-size, max(100%, 1200px));
+    transform: var(--crease-turn, none);
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* Bills people read or fill in keep only a trace of the creases. */
+  .bill-quiet::after {
+    opacity: 0.13;
+  }
+
+  /* Large bills go up in sheets, so the joins show. */
+  .bill-sheets::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1; /* under the lettering, so a join never strikes through copy */
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 8px) 50% 0 / 50% 100%;
+    pointer-events: none;
+  }
+
+  /* A horizontal join only where it crosses poster-size lettering, never reading copy. */
+  .bill-lap::before {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 8px) 50% 0 / 50% 100%,
+      linear-gradient(180deg, transparent 36%, rgb(0 0 0 / 0.22) 36%, transparent calc(36% + 8px));
+  }
+
+  .hero-type {
+    container-type: inline-size;
+  }
+
+  .hero-type h1 {
+    font-size: min(18cqw, 14.2svh, 11rem);
+    font-stretch: 92%;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-type h1 {
+      font-size: min(18cqw, 9rem);
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: background-color 160ms, color 160ms;
+  }
+
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid #060806;
+    background: transparent;
+    padding: 0.6rem 0;
+    font-size: 1.125rem;
+  }
+
+  .field::placeholder {
+    color: #4d5f45;
     opacity: 1;
-    transform: translateY(0);
+  }
+
+  .field:focus {
+    outline: 0;
+    border-bottom-color: #060806;
+    box-shadow: 0 3px 0 0 #060806;
   }
 }
 
-@keyframes hero-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Pale gap, dark ring, pale edge: visible on every bill and on the hoarding. */
+:focus-visible:not(.field) {
+  outline: 3px solid #060806;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px #eef7e6;
 }
 
-@keyframes orbit-slow {
-  0% {
-    transform: rotate(0deg);
+/* Motion: everything on the wall arrives by being pasted, brushed down from the top. */
+@keyframes paste {
+  from {
+    clip-path: inset(0 0 45% 0);
+    filter: brightness(0.8);
   }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-reverse {
-  0% {
-    transform: rotate(360deg);
-  }
-  100% {
-    transform: rotate(0deg);
+  to {
+    clip-path: inset(-60px);
+    filter: none;
   }
 }
 
-@keyframes drift-float {
-  0%,
-  100% {
-    transform: translate(0px, 0px);
-  }
-  50% {
-    transform: translate(14px, -12px);
+@keyframes stick {
+  from {
+    transform: scale(1.35) rotate(9deg);
+    filter: blur(3px);
   }
 }
 
-@keyframes blink-cursor {
-  0%,
-  49% {
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  50%,
-  100% {
-    opacity: 0;
+
+  .paste {
+    animation: paste 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-}
 
-@keyframes float-badge {
-  0%,
-  100% {
-    transform: translateY(0px);
+  .stick {
+    animation: stick 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes ken-burns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-.animate-ken-burns {
-  animation: ken-burns 16s ease-in-out infinite;
-}
-
-.animate-ken-burns.is-paused {
-  animation-play-state: paused;
-}
-
-.bg-editorial-grid {
-  background-image: radial-gradient(rgba(142, 224, 90, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-champagne-gradient {
-  background: linear-gradient(180deg, rgba(18, 26, 17, 0.96) 0%, rgba(6, 8, 6, 0.98) 100%);
-}
-
-.bg-gold-sheen {
-  background: linear-gradient(135deg, rgba(142, 224, 90, 0.1) 0%, rgba(240, 188, 85, 0.04) 50%, rgba(6, 8, 6, 0) 100%);
-}
-
-.gold-glow-subtle {
-  box-shadow: 0 0 26px rgba(142, 224, 90, 0.18), 0 0 8px rgba(142, 224, 90, 0.12);
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 26s linear infinite;
-}
-
-.marquee-wrap:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-.animate-panel-enter {
-  animation: panel-enter 220ms cubic-bezier(0.2, 0, 0, 1) both;
-}
-
-.animate-hero-rise {
-  animation: hero-rise 420ms cubic-bezier(0.2, 0, 0, 1) both;
-}
-
-.animate-orbit-slow {
-  animation: orbit-slow 48s linear infinite;
-}
-
-.animate-orbit-reverse {
-  animation: orbit-reverse 32s linear infinite;
-}
-
-.animate-drift-float {
-  animation: drift-float 10s ease-in-out infinite;
-}
-
-.animate-blink-cursor {
-  animation: blink-cursor 0.9s steps(1, end) infinite;
-}
-
-.animate-float-badge {
-  animation: float-badge 5s ease-in-out infinite;
-}
-
-/* Custom Animated Cursor (desktop fine pointers) */
-#custom-cursor-ring,
-#custom-cursor-dot {
-  display: none;
-}
-
-@media (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor input,
-  body.has-custom-cursor textarea,
-  body.has-custom-cursor [data-cursor-text] {
-    cursor: none !important;
-  }
-  body.has-custom-cursor #custom-cursor-ring,
-  body.has-custom-cursor #custom-cursor-dot {
-    display: flex;
-  }
-}
-
-#custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid #8ee05a;
-  background-color: rgba(142, 224, 90, 0.08);
-  pointer-events: none;
-  z-index: 60;
-  align-items: center;
-  justify-content: center;
-  transform: translate3d(-100px, -100px, 0);
-  transition: width 180ms cubic-bezier(0.2, 0, 0, 1), height 180ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 180ms ease, border-color 180ms ease;
-}
-
-#custom-cursor-ring.is-hover {
-  width: 54px;
-  height: 54px;
-  border-color: #f0bc55;
-  background-color: rgba(240, 188, 85, 0.14);
-}
-
-#custom-cursor-ring.is-label {
-  width: 84px;
-  height: 32px;
-  border-color: #8ee05a;
-  background-color: #8ee05a;
-}
-
-#custom-cursor-ring.is-click {
-  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.84);
-}
-
-#custom-cursor-label {
-  font-family: var(--font-space-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: #0a1206;
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 140ms ease;
-  white-space: nowrap;
-}
-
-#custom-cursor-ring.is-label #custom-cursor-label {
-  opacity: 1;
-}
-
-#custom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  background-color: #8ee05a;
-  pointer-events: none;
-  z-index: 61;
-  transform: translate3d(-100px, -100px, 0);
-  transition: opacity 140ms ease;
-}
-
-#custom-cursor-ring.is-label + #custom-cursor-dot {
-  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-panel-enter,
-  .animate-hero-rise,
-  .animate-orbit-slow,
-  .animate-orbit-reverse,
-  .animate-drift-float,
-  .animate-blink-cursor,
-  .animate-float-badge,
-  .animate-ken-burns {
-    animation: none !important;
-  }
-  #custom-cursor-ring,
-  #custom-cursor-dot {
-    display: none !important;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
   }
 }

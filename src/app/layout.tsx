@@ -1,27 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif, Space_Mono } from "next/font/google";
+import { Anybody, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const anybody = Anybody({
+  axes: ["wdth"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-anybody",
 });
 
-const dmSans = DM_Sans({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-dm-sans",
-});
-
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-space-mono",
+  variable: "--font-schibsted",
 });
 
 export const metadata: Metadata = {
@@ -32,16 +24,16 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    "product design studio",
-    "software development agency",
-    "AI development agency",
+    "campaign studio",
+    "brand film production",
+    "social media reels",
+    "ad creative",
+    "website design",
+    "landing pages",
+    "brand identity",
+    "AI software development",
     "fractional CPO",
     "fractional CTO",
-    "brand identity",
-    "MVP development",
-    "product strategy",
-    "business consulting",
-    "digital marketing video reels",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -58,10 +50,10 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/images/image_1.png",
-        width: 1376,
-        height: 768,
-        alt: "Flying Promotion — product design, software and AI studio",
+        url: "/images/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Flying Promotion. The campaign, and the site it lands on.",
       },
     ],
   },
@@ -69,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/images/image_1.png"],
+    images: ["/images/og.png"],
   },
   robots: {
     index: true,
@@ -82,7 +74,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  category: "technology",
+  category: "marketing",
 };
 
 export const viewport: Viewport = {
@@ -97,21 +89,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`scroll-smooth ${instrumentSerif.variable} ${dmSans.variable} ${spaceMono.variable}`}
-    >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-light-surface bg-editorial-grid text-light-on-surface antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`${anybody.variable} ${schibsted.variable}`}>
+      <body className="text-ink antialiased">{children}</body>
     </html>
   );
 }

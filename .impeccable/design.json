@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T13:12:27.421Z",
+  "title": "Design System: Flying Promotion",
+  "extensions": {
+    "colorMeta": {
+      "green": {
+        "role": "primary",
+        "displayName": "Bill Green",
+        "canonical": "#8EE05A",
+        "tonalRamp": [
+          "oklch(15% 0.187 135)",
+          "oklch(26% 0.187 135)",
+          "oklch(38% 0.187 135)",
+          "oklch(49% 0.187 135)",
+          "oklch(61% 0.187 135)",
+          "oklch(72% 0.187 135)",
+          "oklch(84% 0.187 135)",
+          "oklch(95% 0.187 135)"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Paste Amber",
+        "canonical": "#F0BC55",
+        "tonalRamp": [
+          "oklch(15% 0.133 82)",
+          "oklch(26% 0.133 82)",
+          "oklch(38% 0.133 82)",
+          "oklch(49% 0.133 82)",
+          "oklch(61% 0.133 82)",
+          "oklch(72% 0.133 82)",
+          "oklch(84% 0.133 82)",
+          "oklch(95% 0.133 82)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Hoarding Black",
+        "canonical": "#060806",
+        "tonalRamp": [
+          "oklch(15% 0.007 145)",
+          "oklch(26% 0.007 145)",
+          "oklch(38% 0.007 145)",
+          "oklch(49% 0.007 145)",
+          "oklch(61% 0.007 145)",
+          "oklch(72% 0.007 145)",
+          "oklch(84% 0.007 145)",
+          "oklch(95% 0.007 145)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Unposted Board",
+        "canonical": "#1C2719",
+        "tonalRamp": [
+          "oklch(15% 0.030 139)",
+          "oklch(26% 0.030 139)",
+          "oklch(38% 0.030 139)",
+          "oklch(49% 0.030 139)",
+          "oklch(61% 0.030 139)",
+          "oklch(72% 0.030 139)",
+          "oklch(84% 0.030 139)",
+          "oklch(95% 0.030 139)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pale Paper",
+        "canonical": "#EEF7E6",
+        "tonalRamp": [
+          "oklch(15% 0.024 130)",
+          "oklch(26% 0.024 130)",
+          "oklch(38% 0.024 130)",
+          "oklch(49% 0.024 130)",
+          "oklch(61% 0.024 130)",
+          "oklch(72% 0.024 130)",
+          "oklch(84% 0.024 130)",
+          "oklch(95% 0.024 130)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Clean Sheet White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "on-green": {
+        "role": "neutral",
+        "displayName": "Pressed Green",
+        "canonical": "#1D3310",
+        "tonalRamp": [
+          "oklch(15% 0.064 135)",
+          "oklch(26% 0.064 135)",
+          "oklch(38% 0.064 135)",
+          "oklch(49% 0.064 135)",
+          "oklch(61% 0.064 135)",
+          "oklch(72% 0.064 135)",
+          "oklch(84% 0.064 135)",
+          "oklch(95% 0.064 135)"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Worn Sage",
+        "canonical": "#C3D1BA",
+        "tonalRamp": [
+          "oklch(15% 0.035 133)",
+          "oklch(26% 0.035 133)",
+          "oklch(38% 0.035 133)",
+          "oklch(49% 0.035 133)",
+          "oklch(61% 0.035 133)",
+          "oklch(72% 0.035 133)",
+          "oklch(84% 0.035 133)",
+          "oklch(95% 0.035 133)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Warning Red",
+        "canonical": "#A3210F",
+        "tonalRamp": [
+          "oklch(15% 0.168 31)",
+          "oklch(26% 0.168 31)",
+          "oklch(38% 0.168 31)",
+          "oklch(49% 0.168 31)",
+          "oklch(61% 0.168 31)",
+          "oklch(72% 0.168 31)",
+          "oklch(84% 0.168 31)",
+          "oklch(95% 0.168 31)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one main message, at 92% width."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings of details that change with a selection."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Standard explanatory copy, 40 to 52 characters a line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting details and lists."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, navigation, list items and form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pasted",
+        "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 14px 26px -8px rgb(0 0 0 / 0.65)",
+        "purpose": "Every bill."
+      },
+      {
+        "name": "main-bill",
+        "value": "0 2px 4px rgb(0 0 0 / 0.5), 0 10px 44px 4px rgb(0 0 0 / 0.75)",
+        "purpose": "The one large overlapping bill, at 1024px and above."
+      },
+      {
+        "name": "focus-edge",
+        "value": "0 0 0 9px #eef7e6",
+        "purpose": "Pale edge around the 3px black focus outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-paste",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for paste, stick, tilt and lettering width."
+      },
+      {
+        "name": "paste",
+        "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bills revealed from the top, staggered 80 to 120ms."
+      },
+      {
+        "name": "stick",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Stickers and counts on each pick."
+      },
+      {
+        "name": "swap",
+        "value": "160ms",
+        "purpose": "Button colour swap on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button on Light Bills",
+      "kind": "button",
+      "refersTo": "button-on-light",
+      "description": "Main action on green, amber, pale and white bills.",
+      "html": "<button class=\"ds-btn-light\">Start a brief</button>",
+      "css": ".ds-btn-light { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0; background: #060806; color: #8ee05a; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-btn-light:hover { background: #eef7e6; color: #060806; } .ds-btn-light:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    },
+    {
+      "name": "Button on Black",
+      "kind": "button",
+      "refersTo": "button-on-ink",
+      "description": "Main action on black bills and on the wall.",
+      "html": "<button class=\"ds-btn-ink\">Ask about a Lead Team</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0; background: #8ee05a; color: #060806; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-btn-ink:hover { background: #eef7e6; color: #060806; } .ds-btn-ink:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    },
+    {
+      "name": "Add to Brief, Added",
+      "kind": "button",
+      "refersTo": "button-added",
+      "description": "Pressed state of the add toggle: a tilted sticker that is slapped on.",
+      "html": "<button class=\"ds-added\" aria-pressed=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"m2.5 9.5 4.3 4.3L15.5 4.5\"/></svg>On your brief</button>",
+      "css": ".ds-added { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0; background: #eef7e6; color: #060806; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-added:hover { background: #eef7e6; color: #060806; } .ds-added:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; } .ds-added { border: 2px solid #060806; transform: rotate(-3deg); } @keyframes ds-stick { from { transform: scale(1.35) rotate(9deg); filter: blur(3px); } } @media (prefers-reduced-motion: no-preference) { .ds-added { animation: ds-stick 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; } }"
+    },
+    {
+      "name": "Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Multi-select choices in a form.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Social reels</button><button class=\"ds-chip\" aria-pressed=\"false\">Website</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { min-height: 44px; padding: 8px 14px; border: 2px solid #060806; border-radius: 0; background: #fff; color: #060806; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-chip:hover { background: #8ee05a; } .ds-chip[aria-pressed=\"true\"] { background: #060806; color: #8ee05a; } .ds-chip:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    },
+    {
+      "name": "Underlined Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field for white bills, with the label always visible.",
+      "html": "<label class=\"ds-field-label\">Work email<input class=\"ds-field\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field-label { display: block; color: #060806; font-family: var(--font-schibsted), sans-serif; font-size: 1.125rem; font-weight: 600; } .ds-field { display: block; box-sizing: border-box; width: 100%; border: 0; border-bottom: 2px solid #060806; border-radius: 0; background: transparent; padding: 0.6rem 0; color: #060806; caret-color: #060806; font-family: var(--font-schibsted), sans-serif; font-size: 1.125rem; font-weight: 400; } .ds-field::placeholder { color: #4d5f45; opacity: 1; } .ds-field:focus { outline: 0; box-shadow: 0 3px 0 0 #060806; }"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "description": "Sticky black bar with the wordmark, links and the brief button with its count.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-mark\" href=\"#top\">Flying Promotion</a><nav class=\"ds-links\"><a href=\"#marketing-media\">Campaigns</a><a href=\"#deliverables\">Services</a><a class=\"ds-brief\" href=\"#start-project\">Start a brief<span class=\"ds-count\">2</span></a></nav></header>",
+      "css": ".ds-bar { display: flex; height: 64px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px; background: #060806; color: #eef7e6; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; font-weight: 600; } .ds-bar a { color: inherit; text-decoration: none; } .ds-bar .ds-mark { font-family: var(--font-anybody), sans-serif; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; font-size: 1.5rem; color: #8ee05a; white-space: nowrap; } .ds-links { display: flex; align-items: center; gap: 28px; } .ds-links a:hover { text-decoration: underline #8ee05a 2px; text-underline-offset: 0.22em; } .ds-bar .ds-brief { display: flex; height: 44px; align-items: center; gap: 8px; padding: 0 16px; background: #8ee05a; color: #060806; transition: background-color 150ms; } .ds-bar .ds-brief:hover { background: #eef7e6; text-decoration: none; } .ds-count { padding: 0 8px; background: #060806; color: #8ee05a; font-variant-numeric: tabular-nums; } .ds-bar a:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    },
+    {
+      "name": "Pasted Bill",
+      "kind": "card",
+      "refersTo": "bill-green",
+      "description": "The only container: a creased sheet with lettering at the top, and copy and action above the creases at the foot.",
+      "html": "<article class=\"ds-bill\"><h3 class=\"ds-bill-title\">Strategic design</h3><div class=\"ds-bill-copy\"><p>Decide what is worth making, then make it feel right across brand, web and product.</p><button class=\"ds-bill-btn\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" aria-hidden=\"true\"><path d=\"M9 2.5v13M2.5 9h13\"/></svg>Add to brief</button></div></article>",
+      "css": ".ds-bill { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 36px; border-radius: 0; background: #8ee05a; color: #060806; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 26px -8px rgb(0 0 0 / 0.65); } .ds-bill::after { content: \"\"; position: absolute; inset: 0; z-index: 2; background: url(\"/images/paper.webp\") 30% 20% / max(100%, 1200px); mix-blend-mode: multiply; opacity: 0.5; pointer-events: none; } .ds-bill-title { margin: 0; font-family: var(--font-anybody), sans-serif; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; font-size: 3rem; text-wrap: balance; } .ds-bill-copy { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; font-family: var(--font-schibsted), sans-serif; font-size: 1.25rem; line-height: 1.375; } .ds-bill-copy p { margin: 0; max-width: 42ch; } .ds-bill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 0; background: #060806; color: #8ee05a; font-family: var(--font-schibsted), sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-bill-btn:hover { background: #eef7e6; color: #060806; } .ds-bill-btn:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    },
+    {
+      "name": "Format List",
+      "kind": "custom",
+      "description": "Vertical tabs set as lettering; the selected name widens.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-orientation=\"vertical\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Brand film</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Reels</button></div>",
+      "css": ".ds-tabs { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; background: #060806; } .ds-tab { padding: 6px 0; border: 0; background: transparent; text-align: left; font-family: var(--font-anybody), sans-serif; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; font-size: 2.5rem; color: #8fa385; font-stretch: 70%; cursor: pointer; transition: font-stretch 500ms cubic-bezier(0.16, 1, 0.3, 1), color 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab:hover { color: #8ee05a; } .ds-tab[aria-selected=\"true\"] { color: #eef7e6; font-stretch: 115%; } .ds-tab:focus-visible { outline: 3px solid #060806; outline-offset: 3px; box-shadow: 0 0 0 9px #eef7e6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Poster Wall",
+    "overview": "The site is a black painted hoarding with bills pasted over it. Each bill carries one message in very heavy lettering, sized to be read from across a street. Bills overlap, tilt by a degree or less, run off the edges and show the creases and sheet joins of real pasted paper.\n\nColour comes in whole sheets, not accents: a bill is entirely green, amber, black or pale. Reading text is set in a plain grotesque so the lettering keeps all the character. Photographs are bills too, cropped to fill their sheet or framed in a pale paper border.\n\nMotion follows the same material. Bills are brushed down from the top when they go up, and a sticker is slapped on when something is chosen. Nothing else on the page animates for show.",
+    "keyCharacteristics": [
+      "Flat sheets of saturated colour on a black painted ground",
+      "Extra-bold variable lettering, stretched or squeezed to fit its bill",
+      "Square cut edges, small tilts and overlapping sheets",
+      "Crease texture over lettering, kept off reading copy and controls",
+      "Two motions only: paste and stick"
+    ],
+    "rules": [
+      {
+        "name": "The Whole Sheet Rule",
+        "body": "Colour a whole bill, with one ground colour per bill. Colour is not used for tinted panels, glows or gradient fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Swap Rule",
+        "body": "Hover swaps the ground and text colours for another pair from the palette. It does not fade, lift or add a shadow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stretch To Fit Rule",
+        "body": "Fit lettering to its bill with the width axis (`font-stretch`, 62% to 115% in use) before reducing its size. Long words are condensed; short ones run at normal width or wider.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Anybody is for lettering only: headings, bill titles, step names, the wordmark and menu items. Everything read as a sentence is Schibsted Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clip Rule",
+        "body": "Sections holding tilted or bleeding bills use `overflow: clip`, not `hidden`. A hidden section can still be scrolled sideways by keyboard focus.",
+        "section": "layout"
+      },
+      {
+        "name": "The Crisp Copy Rule",
+        "body": "The crease layer sits at z-index 2. Reading copy and controls sit above it, in a positioned element at z-index 3 (`relative z-[3]`). Lettering stays below it and takes the creases.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each bill one message, set as large as the sheet allows.",
+      "Do use the width axis to fit long words before making them smaller.",
+      "Do place reading copy and controls above the crease layer with `relative z-[3]`.",
+      "Do use quiet creases on any bill with a form or a lot of reading.",
+      "Do vary the crease position, flip or turn between neighbouring bills.",
+      "Do compress new pictures to WebP by hand and size them for their slot. `next/image` runs unoptimized here because sharp cannot load from this project path.",
+      "Do state on the page that illustrative pictures are not client work."
+    ],
+    "donts": [
+      "Don't round corners on bills, buttons, chips, fields or pictures.",
+      "Don't tilt a bill by more than 1 degree; only stickers go further.",
+      "Don't use `overflow: hidden` on a section with bleeding bills; use `overflow: clip`.",
+      "Don't let a horizontal sheet join cross reading copy.",
+      "Don't remove the green or the black, or replace either as the brand colour.",
+      "Don't set sentences or form labels in Anybody."
+    ]
+  }
+}
